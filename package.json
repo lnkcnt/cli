@@ -1,0 +1,67 @@
+{
+    "name": "lnkcnt",
+    "version": "0.1.0",
+    "description": "CLI for lnkcnt, a URL shortener with click counting, and its MCP server",
+    "type": "module",
+    "bin": {
+        "lnkcnt": "dist/cli.js"
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "lint": "eslint && tsc --noEmit",
+        "fmt": "prettier . --write",
+        "test": "pnpm build && vitest run",
+        "prepack": "pnpm build"
+    },
+    "keywords": [
+        "lnkcnt",
+        "url-shortener",
+        "click-counter",
+        "mcp",
+        "model-context-protocol",
+        "cli"
+    ],
+    "author": {
+        "name": "pji2918",
+        "email": "son77391@gmail.com",
+        "url": "https://github.com/pji2918"
+    },
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/lnkcnt/lnkcnt.git"
+    },
+    "homepage": "https://github.com/lnkcnt/lnkcnt",
+    "bugs": {
+        "url": "https://github.com/lnkcnt/lnkcnt/issues"
+    },
+    "engines": {
+        "runtime": [
+            {
+                "name": "node",
+                "version": ">=22.0.0 <27.0.0",
+                "onFail": "download"
+            }
+        ]
+    },
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": ">=12.29.0",
+            "onFail": "download"
+        }
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^22.20.8",
+        "eslint": "^10.17.0",
+        "jiti": "^2.7.0",
+        "prettier": "^3.10.3",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.76.0",
+        "vitest": "^5.1.2"
+    }
+}
