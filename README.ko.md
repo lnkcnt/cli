@@ -17,11 +17,11 @@
 
 ## 작동 방식
 
-| 프로그램        | 패키지 / 저장소                                              | 역할                                                                                           |
-| --------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| lnkcnt 인스턴스 | [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt) | URL을 단축하고, 클릭 횟수를 기록하는 Next.js 앱입니다.<br />별도로 설치하고 실행하셔야 합니다. |
-| MCP 서버        | [`@lnkcnt/mcp-server`](https://github.com/lnkcnt/mcp-server) | lnkcnt 인스턴스와 표준 입출력을 이용해 통신하는 MCP 서버입니다.                                |
-| CLI (이 패키지) | [github.com/lnkcnt/cli](https://github.com/lnkcnt/cli)       | 해당 도움말을 표시하고 MCP 서버 연결을 돕는 작은 CLI 래퍼입니다.                               |
+| 프로그램        | 패키지 / 저장소                                                          | 역할                                                                                           |
+| --------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| lnkcnt 인스턴스 | [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt)             | URL을 단축하고, 클릭 횟수를 기록하는 Next.js 앱입니다.<br />별도로 설치하고 실행하셔야 합니다. |
+| MCP 서버        | [`@lnkcnt/mcp-server`](https://www.npmjs.com/package/@lnkcnt/mcp-server) | lnkcnt 인스턴스와 표준 입출력을 이용해 통신하는 MCP 서버입니다.                                |
+| CLI (이 패키지) | [github.com/lnkcnt/cli](https://github.com/lnkcnt/cli)                   | 해당 도움말을 표시하고 MCP 서버 연결을 돕는 작은 CLI 래퍼입니다.                               |
 
 ## 준비물
 

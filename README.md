@@ -17,11 +17,11 @@ It can be used with `npx lnkcnt`.
 
 ## How it works
 
-| Program            | Package / Repository                                         | Role                                                                                                    |
-| ------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| lnkcnt instance    | [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt) | A Next.js app that shortens URLs and records click counts.<br />You must install and run it separately. |
-| MCP server         | [`@lnkcnt/mcp-server`](https://github.com/lnkcnt/mcp-server) | An MCP server that communicates with an lnkcnt instance through standard input/output.                  |
-| CLI (this package) | [github.com/lnkcnt/cli](https://github.com/lnkcnt/cli)       | A small CLI wrapper that shows this help and helps connect to the MCP server.                           |
+| Program            | Package / Repository                                                     | Role                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| lnkcnt instance    | [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt)             | A Next.js app that shortens URLs and records click counts.<br />You must install and run it separately. |
+| MCP server         | [`@lnkcnt/mcp-server`](https://www.npmjs.com/package/@lnkcnt/mcp-server) | An MCP server that communicates with an lnkcnt instance through standard input/output.                  |
+| CLI (this package) | [github.com/lnkcnt/cli](https://github.com/lnkcnt/cli)                   | A small CLI wrapper that shows this help and helps connect to the MCP server.                           |
 
 ## Prerequisites
 
