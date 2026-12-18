@@ -103,7 +103,7 @@ pnpm pack --pack-destination <dir-outside-repo>
 Then, from a directory outside the repository, run the tarball:
 
 ```sh
-npx --package <dir-outside-repo>/lnkcnt-0.1.0.tgz lnkcnt --help
+npx --package <dir-outside-repo>/lnkcnt-<version>.tgz lnkcnt --help
 ```
 
 Run this from outside the repository. Inside the repository, `npx lnkcnt` resolves to the local package instead of the tarball.
@@ -111,19 +111,6 @@ Run this from outside the repository. Inside the repository, `npx lnkcnt` resolv
 Notes:
 
 - `npm` commands inside this repository fail with `EBADDEVENGINES` because `devEngines` requires pnpm. Use `pnpm` here.
-- Runtime dependencies are kept at zero. Development tools are listed as `devDependencies`.
-
-## Pre-publish checklist
-
-1. Log in to npm with 2FA enabled: `pnpm login`.
-2. Check that `lnkcnt` is still unclaimed from outside the repository: `npm view lnkcnt` should return 404. npm's similar-name policy may still reject the name even when it is unclaimed.
-3. Commit and push to [lnkcnt/cli](https://github.com/lnkcnt/cli). `pnpm publish` requires a clean git tree and a publish branch named `main` or `master`.
-4. Make sure the app repository README is pushed to [lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt).
-5. Check the version in `package.json` and run `pnpm pack --dry-run`. The package should contain only `dist/`, `package.json`, `README.md`, and `LICENSE`.
-6. Run `pnpm publish`.
-7. Verify the release from outside the repository: `npx lnkcnt@latest -v`.
-
-Note on provenance: the `repository` field in `package.json` points to `lnkcnt/lnkcnt`, so npm's source link leads to the app repository instead of this CLI. If you want provenance or trusted publishing for this package, change `repository` to `lnkcnt/cli` first.
 
 ## License
 
