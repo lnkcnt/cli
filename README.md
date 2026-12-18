@@ -1,86 +1,81 @@
+**English** | [한국어](README.ko.md)
+
 # lnkcnt CLI
 
-`lnkcnt` is a small command line wrapper for [lnkcnt](https://github.com/lnkcnt/lnkcnt), a URL shortener that lets you shorten URLs without signing up and counts clicks for each short link. It is available through `npx lnkcnt`.
+`lnkcnt` is a small CLI wrapper for the [lnkcnt](https://github.com/lnkcnt/lnkcnt) project.
+It can be used with `npx lnkcnt`.
 
-> **Caution:** lnkcnt is a learning project. It is not suitable for production use or for deployment as a public server.
+> Notice
+>
+> This package does not include the URL shortening service.
+> To install and use lnkcnt, see [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt).
 
-## How the pieces fit together
+> **Warning**
+>
+> lnkcnt is a project made for learning purposes and is not suitable for production use.\
+> You are responsible for any deployment and use.
 
-| Part               | Package or repository                                        | Role                                                                                                           |
-| ------------------ | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| lnkcnt app         | [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt) | A Next.js app that shortens URLs and counts clicks. You self-host it.                                          |
-| MCP server         | [`@lnkcnt/mcp-server`](https://github.com/lnkcnt/mcp-server) | An MCP server that talks to an lnkcnt instance over stdio.                                                     |
-| CLI (this package) | [github.com/lnkcnt/cli](https://github.com/lnkcnt/cli)       | The `lnkcnt` npm package. A thin wrapper that shows help, prints MCP client config, and starts the MCP server. |
+## How it works
 
-This CLI does not contain the shortener itself. It only helps you find the MCP server setup and run it.
+| Program            | Package / Repository                                         | Role                                                                                                    |
+| ------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| lnkcnt instance    | [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt) | A Next.js app that shortens URLs and records click counts.<br />You must install and run it separately. |
+| MCP server         | [`@lnkcnt/mcp-server`](https://github.com/lnkcnt/mcp-server) | An MCP server that communicates with an lnkcnt instance through standard input/output.                  |
+| CLI (this package) | [github.com/lnkcnt/cli](https://github.com/lnkcnt/cli)       | A small CLI wrapper that shows this help and helps connect to the MCP server.                           |
 
-## Requirements
+## Prerequisites
 
-- Node.js `>=22.0.0 <27.0.0`
-- An lnkcnt instance URL (`http://` or `https://`) if you want to use the MCP server
+- One of the following JavaScript runtimes:
+    - Node.js 22+
+    - Deno 2.9+
+    - Bun 1.4+
+- If you want to use the MCP server, you need an lnkcnt instance URL.
 
 ## Usage
 
-Show the help text:
+> The examples mainly use Node.js, but you can also use Deno or Bun with commands like the following:
+>
+> ```sh
+> deno run --allow-read --allow-run=deno --allow-env npm:lnkcnt <arguments>
+> bunx lnkcnt <arguments>
+> ```
+
+Show help:
 
 ```sh
 npx lnkcnt
 npx lnkcnt --help
 ```
 
-Show the version:
+Show version:
 
 ```sh
 npx lnkcnt -v
 npx lnkcnt --version
 ```
 
-Print an MCP client config example as JSON:
+Show the MCP server config file:
 
 ```sh
 npx lnkcnt mcp
 ```
 
-Output:
-
-```json
-{
-    "mcpServers": {
-        "lnkcnt-mcp-server": {
-            "command": "npx",
-            "args": ["-y", "@lnkcnt/mcp-server", "<lnkcnt-instance-url>"]
-        }
-    }
-}
-```
-
-Replace `<lnkcnt-instance-url>` with the URL of your lnkcnt instance and add the object to your MCP client configuration.
-
-Run the MCP server directly for an instance:
+Run the MCP server immediately:
 
 ```sh
-npx lnkcnt mcp https://short.example.com
+npx lnkcnt mcp http://localhost:3000
 ```
 
-This runs `npx -y @lnkcnt/mcp-server <url>` with stdio attached to your terminal. The wrapper writes nothing to stdout, so the MCP protocol stream stays clean. The wrapper exits with the same exit code, or the same signal, as the MCP server.
-
-### MCP tools
-
-The MCP server exposes these tools:
-
-- `shorten_url`: create a short link for a URL.
-- `get_url_info`: look up information about a short link.
-- `report_url`: report a short link.
-- `get_url_stats`: read click statistics for a short link.
+For more information about the MCP server, see [lnkcnt/mcp-server](https://www.npmjs.com/package/@lnkcnt/mcp-server).
 
 ### Exit codes
 
-| Code  | Meaning                                                                             |
-| ----- | ----------------------------------------------------------------------------------- |
-| `0`   | Success, or the MCP server exited with code 0                                       |
-| `1`   | Unknown command, unexpected extra arguments, or the MCP server could not be started |
-| `2`   | The `mcp` URL argument is not a valid `http` or `https` URL                         |
-| other | The MCP server exited with that code                                                |
+| Code  | Meaning                                                          |
+| ----- | ---------------------------------------------------------------- |
+| `0`   | Normal exit                                                      |
+| `1`   | Unknown command / invalid arguments / MCP server failed to start |
+| `2`   | Invalid instance URL                                             |
+| Other | Code returned by the MCP server                                  |
 
 ## Development
 
@@ -92,26 +87,25 @@ pnpm lint
 pnpm test
 ```
 
-`pnpm test` builds the package first and then runs the Vitest suite. The tests do not use the network. The `mcp <url>` forwarding tests use a fake `npx` script placed on `PATH`, and they are skipped on Windows.
-
-To test the package as it would be installed, create a tarball outside the repository:
+To verify that it works, create a package outside the repository:
 
 ```sh
 pnpm pack --pack-destination <dir-outside-repo>
 ```
 
-Then, from a directory outside the repository, run the tarball:
+Then run the package from outside the repository:
 
 ```sh
 npx --package <dir-outside-repo>/lnkcnt-<version>.tgz lnkcnt --help
 ```
 
-Run this from outside the repository. Inside the repository, `npx lnkcnt` resolves to the local package instead of the tarball.
+You must run the command from outside the repository.\
+When run inside the repository, `npx lnkcnt` uses the current repository instead of the package.
 
 Notes:
 
-- `npm` commands inside this repository fail with `EBADDEVENGINES` because `devEngines` requires pnpm. Use `pnpm` here.
+- Using `npm` may cause `EBADDEVENGINES`. Use `pnpm`.
 
 ## License
 
-MIT
+[MIT](LICENSE)

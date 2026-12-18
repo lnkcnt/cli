@@ -1,6 +1,6 @@
 {
     "name": "lnkcnt",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "CLI for lnkcnt, a URL shortener with click counting, and its MCP server",
     "type": "module",
     "bin": {
@@ -44,6 +44,16 @@
                 "name": "node",
                 "version": ">=22.0.0 <27.0.0",
                 "onFail": "download"
+            },
+            {
+                "name": "deno",
+                "version": ">=2.9.0 <3.0.0",
+                "onFail": "ignore"
+            },
+            {
+                "name": "bun",
+                "version": ">=1.4.0 <2.0.0",
+                "onFail": "ignore"
             }
         ]
     },

@@ -32,12 +32,98 @@ Usage:
   npx lnkcnt mcp           Print an MCP client config example as JSON
   npx lnkcnt mcp <url>     Run the MCP server (@lnkcnt/mcp-server) against an lnkcnt instance URL`;
 
+/** Name of a JavaScript runtime that can run this CLI. */
+type RuntimeName = "node" | "bun" | "deno";
+
+/** Launch details for one JavaScript runtime. */
+interface RuntimeLauncher {
+    /** Command written into the MCP client config example. */
+    readonly configCommand: string;
+    /** Arguments written into the MCP client config example, given the instance URL. */
+    readonly configArgs: (target: string) => string[];
+    /** Executable that spawns the MCP server. */
+    readonly spawnCommand: string;
+    /** Arguments passed to the executable that spawns the MCP server, given the instance URL. */
+    readonly spawnArgs: (target: string) => string[];
+}
+
+/** Launch details for each supported runtime. Bun and Deno run their own executable, so they do not need npx. */
+const RUNTIME_LAUNCHERS: Readonly<Record<RuntimeName, RuntimeLauncher>> = {
+    node: {
+        configCommand: "npx",
+        configArgs: (target: string): string[] => [
+            "-y",
+            MCP_SERVER_PACKAGE,
+            target,
+        ],
+        spawnCommand: "npx",
+        spawnArgs: (target: string): string[] => [
+            "-y",
+            MCP_SERVER_PACKAGE,
+            target,
+        ],
+    },
+    bun: {
+        configCommand: "bunx",
+        configArgs: (target: string): string[] => [
+            "--bun",
+            MCP_SERVER_PACKAGE,
+            target,
+        ],
+        spawnCommand: process.execPath,
+        spawnArgs: (target: string): string[] => [
+            "x",
+            "--bun",
+            MCP_SERVER_PACKAGE,
+            target,
+        ],
+    },
+    deno: {
+        configCommand: "deno",
+        configArgs: (target: string): string[] => [
+            "run",
+            "--allow-read",
+            "--allow-net",
+            `npm:${MCP_SERVER_PACKAGE}`,
+            target,
+        ],
+        spawnCommand: process.execPath,
+        spawnArgs: (target: string): string[] => [
+            "run",
+            "--allow-read",
+            "--allow-net",
+            `npm:${MCP_SERVER_PACKAGE}`,
+            target,
+        ],
+    },
+};
+
+/**
+ * Detects which JavaScript runtime is running this CLI.
+ * @returns "bun" or "deno" when running under that runtime, otherwise "node".
+ */
+function detectRuntime(): RuntimeName {
+    if (process.versions.bun !== undefined) {
+        return "bun";
+    }
+    if (process.versions.deno !== undefined) {
+        return "deno";
+    }
+    return "node";
+}
+
+/** Runtime that is running this CLI. */
+const RUNTIME: RuntimeName = detectRuntime();
+
+/** Launch details for the runtime that is running this CLI. */
+const LAUNCHER: RuntimeLauncher = RUNTIME_LAUNCHERS[RUNTIME];
+
 /** MCP client configuration example printed by \`lnkcnt mcp\` without a URL. */
 const MCP_CONFIG_EXAMPLE = {
     mcpServers: {
         "lnkcnt-mcp-server": {
-            command: "npx",
-            args: ["-y", MCP_SERVER_PACKAGE, "<lnkcnt-instance-url>"],
+            command: LAUNCHER.configCommand,
+            args: LAUNCHER.configArgs("<lnkcnt-instance-url>"),
         },
     },
 };
@@ -89,19 +175,20 @@ function parseHttpUrl(input: string): URL | undefined {
 
 /**
  * Starts the MCP server package for the given instance URL with inherited stdio.
- * On Windows a shell is required to resolve npx, so the whole command is passed as one string.
+ * On Windows a shell is required to resolve npx under Node, so the whole command is passed as one string.
+ * Bun and Deno run their own executable directly, so no shell is used for them.
  * @param input The instance URL exactly as the user typed it.
  * @param url The parsed instance URL.
  * @returns The spawned child process.
  */
 function spawnMcpServer(input: string, url: URL): ChildProcess {
-    if (process.platform === "win32") {
+    if (RUNTIME === "node" && process.platform === "win32") {
         return spawn(`npx -y ${MCP_SERVER_PACKAGE} "${url.href}"`, {
             stdio: "inherit",
             shell: true,
         });
     }
-    return spawn("npx", ["-y", MCP_SERVER_PACKAGE, input], {
+    return spawn(LAUNCHER.spawnCommand, LAUNCHER.spawnArgs(input), {
         stdio: "inherit",
     });
 }
