@@ -8,7 +8,7 @@ It can be used with `npx lnkcnt`.
 > Notice
 >
 > This package does not include the URL shortening service.
-> To install and use lnkcnt, see [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt).
+> To install and use lnkcnt, see [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt#readme).
 
 > **Warning**
 >
@@ -66,7 +66,7 @@ Run the MCP server immediately:
 npx lnkcnt mcp http://localhost:3000
 ```
 
-For more information about the MCP server, see [lnkcnt/mcp-server](https://www.npmjs.com/package/@lnkcnt/mcp-server).
+For more information about the MCP server, see [@lnkcnt/mcp-server](https://www.npmjs.com/package/@lnkcnt/mcp-server).
 
 ### Exit codes
 

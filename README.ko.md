@@ -8,7 +8,7 @@
 > 안내
 >
 > 해당 패키지는 URL 단축 서비스를 포함하지 않습니다.
-> lnkcnt를 설치하고 사용하려면 [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt)를 참고하세요.
+> lnkcnt를 설치하고 사용하려면 [github.com/lnkcnt/lnkcnt](https://github.com/lnkcnt/lnkcnt#readme)를 참고하세요.
 
 > **경고**
 >
@@ -66,7 +66,7 @@ MCP 서버를 바로 실행하기
 npx lnkcnt mcp http://localhost:3000
 ```
 
-MCP 서버에 대한 자세한 정보는 [lnkcnt/mcp-server](https://www.npmjs.com/package/@lnkcnt/mcp-server)를 참고하세요.
+MCP 서버에 대한 자세한 정보는 [@lnkcnt/mcp-server](https://www.npmjs.com/package/@lnkcnt/mcp-server)를 참고하세요.
 
 ### 종료 코드
 

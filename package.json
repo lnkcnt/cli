@@ -1,7 +1,7 @@
 {
     "name": "lnkcnt",
-    "version": "0.2.0",
-    "description": "CLI for lnkcnt, a URL shortener with click counting, and its MCP server",
+    "version": "0.2.1",
+    "description": "CLI for lnkcnt, a URL shortener with click counting, and its MCP server.",
     "type": "module",
     "bin": {
         "lnkcnt": "dist/cli.js"
@@ -34,7 +34,7 @@
         "type": "git",
         "url": "git+https://github.com/lnkcnt/cli.git"
     },
-    "homepage": "https://github.com/lnkcnt/lnkcnt",
+    "homepage": "https://github.com/lnkcnt/lnkcnt#readme",
     "bugs": {
         "url": "https://github.com/lnkcnt/lnkcnt/issues"
     },
